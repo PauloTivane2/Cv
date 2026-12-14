@@ -27,7 +27,7 @@ Este documento define as regras obrigatórias que qualquer Inteligência Artific
 - **Áreas Nucleares**: Desenvolvimento de software, administração de sistemas (Linux, Windows), redes e comunicações (TCP/IP, LAN/WAN), bases de dados e inteligência artificial aplicada.
 - **Portfólio & Presença Online**:
   - LinkedIn: `https://www.linkedin.com/in/paulo-babucho-issaca-tivane-542b24363` (deve ser sempre um link clicável)
-  - Portfólio: `https://tivaneverse.me` (deve ser sempre um link clicável)
+  - Portfólio: `https://tivane.kodeza.dev` (deve ser sempre um link clicável)
 
 ---
 

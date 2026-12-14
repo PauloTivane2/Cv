@@ -1,6 +1,6 @@
 import { esc } from "../../../utils/html";
 
-/** Shell HTML completo com metadados, links de fontes Google e CSS compilado. */
+/** Shell HTML completo com metadados e CSS compilado (fontes Chivo locais). */
 export const documentHtml = (
   title: string,
   bodyContent: string,
@@ -11,12 +11,6 @@ export const documentHtml = (
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(title)}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600;1,700&display=swap"
-    rel="stylesheet"
-  />
   <link rel="stylesheet" href="${esc(cssHref)}" />
   <style>
     @page { size: A4; margin: 0; }

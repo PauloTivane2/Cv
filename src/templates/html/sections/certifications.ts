@@ -5,5 +5,5 @@ import { twoColGrid } from "../components/two-col-grid";
 export const certifications = (title: string, items: LabeledItem[]): string => `
   <section class="mt-8">
     ${sectionBar(title)}
-    <div class="mt-3">${twoColGrid(items, { stripes: false })}</div>
+    <div class="mt-3">${twoColGrid(items)}</div>
   </section>`;

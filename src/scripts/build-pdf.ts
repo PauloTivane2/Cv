@@ -7,10 +7,19 @@ const ROOT_DIR = resolve(__dirname, "../..");
 const DIST_DIR = resolve(ROOT_DIR, "dist");
 
 /**
- * Procura por executáveis de browsers instalados no Windows caso o Puppeteer não esteja presente.
+ * Procura executáveis de browsers instalados no sistema (Linux, macOS e Windows).
  */
-function findWindowsBrowser(): string | null {
+function findSystemBrowser(): string | null {
   const possiblePaths = [
+    // Linux
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+    "/usr/bin/microsoft-edge",
+    // macOS
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+    // Windows
     "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
     "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
     "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
@@ -37,15 +46,24 @@ export async function buildPdf(): Promise<void> {
     throw new Error("dist/cv.html não foi encontrado. Execute build:html primeiro.");
   }
 
-  // Tentativa 1: Puppeteer (se instalado)
+  const fileUrl = pathToFileURL(htmlPath).href;
+  const systemBrowser = findSystemBrowser();
+
+  // Tentativa 1: Puppeteer (navegador padrão ou executável do sistema)
   try {
     const puppeteerModule = "puppeteer";
     const puppeteer = await import(puppeteerModule);
-    const browser = await puppeteer.launch({ headless: true });
+    let browser;
+    try {
+      browser = await puppeteer.launch({ headless: true });
+    } catch {
+      if (!systemBrowser) throw new Error("No browser available");
+      browser = await puppeteer.launch({ headless: true, executablePath: systemBrowser });
+    }
     const page = await browser.newPage();
-    const fileUrl = pathToFileURL(htmlPath).href;
 
     await page.goto(fileUrl, { waitUntil: "networkidle0" });
+    await page.evaluate(() => document.fonts.ready);
     await page.pdf({
       path: pdfPath,
       format: "A4",
@@ -58,14 +76,12 @@ export async function buildPdf(): Promise<void> {
     console.log("✔  dist/cv.pdf gerado com sucesso via Puppeteer!");
     return;
   } catch (err: any) {
-    // Se o puppeteer não estiver instalado, tentamos a estratégia nativa (Edge/Chrome)
+    // Se o puppeteer não estiver disponível, tentamos a estratégia nativa (Chrome / Edge headless)
   }
 
-  // Tentativa 2: Fallback nativo do Windows (Edge / Chrome headless)
-  const browserExe = findWindowsBrowser();
-  if (browserExe) {
-    const fileUrl = pathToFileURL(htmlPath).href;
-    const command = `"${browserExe}" --headless --disable-gpu --run-all-compositor-stages-before-draw --no-pdf-header-footer --print-to-pdf="${pdfPath}" "${fileUrl}"`;
+  // Tentativa 2: Fallback nativo (Chrome / Edge headless)
+  if (systemBrowser) {
+    const command = `"${systemBrowser}" --headless --disable-gpu --run-all-compositor-stages-before-draw --no-pdf-header-footer --print-to-pdf="${pdfPath}" "${fileUrl}"`;
     try {
       execSync(command, { stdio: "ignore" });
       if (existsSync(pdfPath)) {

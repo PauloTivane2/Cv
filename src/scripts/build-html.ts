@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, writeFileSync, copyFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync, copyFileSync, cpSync } from "node:fs";
 import { resolve } from "node:path";
 import { execSync } from "node:child_process";
 import { defaultCV } from "../data";
@@ -6,6 +6,8 @@ import { renderCV } from "../templates/html/render";
 
 const ROOT_DIR = resolve(__dirname, "../..");
 const DIST_DIR = resolve(ROOT_DIR, "dist");
+const FONTS_SRC = resolve(ROOT_DIR, "fonts/Chivo");
+const FONTS_DIST = resolve(DIST_DIR, "fonts/Chivo");
 
 export function buildHtml(): void {
   console.log("🛠  Compilando HTML & CSS...");
@@ -14,7 +16,12 @@ export function buildHtml(): void {
     mkdirSync(DIST_DIR, { recursive: true });
   }
 
-  // 1. Compilar Tailwind CSS para dist/output.css
+  // 1. Copiar fontes locais para dist/fonts/Chivo
+  if (existsSync(FONTS_SRC)) {
+    cpSync(FONTS_SRC, FONTS_DIST, { recursive: true });
+  }
+
+  // 2. Compilar Tailwind CSS para dist/output.css
   const cssInput = resolve(ROOT_DIR, "src/styles/input.css");
   const cssOutput = resolve(DIST_DIR, "output.css");
   const tailwindConfig = resolve(ROOT_DIR, "tailwind.config.ts");
