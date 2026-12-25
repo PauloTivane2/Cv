@@ -18,8 +18,9 @@ const config: Config = {
         muted: "#555555", // texto itálico secundário (instituição, local, descrição)
       },
       fontFamily: {
-        heading: ['"Chivo"', "Arial", "sans-serif"],
-        body: ['"Chivo"', "Arial", "sans-serif"],
+        heading: ['"Chivo"', "sans-serif"],
+        body: ['"Chivo"', "sans-serif"],
+        formal: ['"Times New Roman"', "Georgia", "serif"],
       },
       fontSize: {
         name: ["40px", { lineHeight: "1.15", letterSpacing: "-0.01em" }],

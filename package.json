@@ -2,10 +2,16 @@
   "name": "cv-template",
   "version": "1.0.0",
   "private": true,
-  "description": "Template de CV (A4, 2 páginas) em TypeScript + Tailwind CSS",
+  "description": "Suite multi-template de documentos de candidatura (CV, Carta, Declaração, Requerimento, Dossier) em TypeScript + Tailwind CSS",
   "scripts": {
     "dev": "tsx src/scripts/build.ts",
     "build": "tsx src/scripts/build.ts",
+    "build:cv": "tsx src/scripts/build.ts --only=cv",
+    "build:carta": "tsx src/scripts/build.ts --only=carta-apresentacao",
+    "build:declaracao": "tsx src/scripts/build.ts --only=declaracao-honra",
+    "build:requerimento": "tsx src/scripts/build.ts --only=requerimento",
+    "build:dossier": "tsx src/scripts/build-dossier.ts",
+    "build:all": "npm run build && npm run build:dossier",
     "build:html": "tsx src/scripts/build-html.ts",
     "build:pdf": "tsx src/scripts/build-pdf.ts",
     "build:docx": "tsx src/scripts/build-docx.ts",
@@ -19,6 +25,7 @@
   },
   "dependencies": {
     "docx": "^9.8.1",
+    "pdf-lib": "^1.17.1",
     "puppeteer": "^25.12.0"
   }
 }

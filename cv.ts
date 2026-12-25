@@ -4,7 +4,7 @@
  */
 
 import { writeFileSync } from "node:fs";
-import { renderCV } from "./src/templates/html/render";
+import { renderCV } from "./src/templates/cv/html/render";
 import { pauloTivanePT } from "./src/data/paulo-tivane.pt";
 
 export const cv = pauloTivanePT;

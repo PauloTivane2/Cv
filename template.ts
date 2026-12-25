@@ -4,5 +4,5 @@
  */
 
 export * from "./src/types/cv";
-export { renderCV } from "./src/templates/html/render";
-export { default } from "./src/templates/html/render";
+export { renderCV } from "./src/templates/cv/html/render";
+export { default } from "./src/templates/cv/html/render";

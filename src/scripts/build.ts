@@ -1,28 +1,34 @@
 import { buildHtml } from "./build-html";
 import { buildPdf } from "./build-pdf";
 import { buildDocx } from "./build-docx";
+import { resolveTemplates } from "../templates/registry";
+import { parseOnlyArg } from "./cli";
 
 async function main(): Promise<void> {
+  const onlyIds = parseOnlyArg();
+  const templates = resolveTemplates(onlyIds);
+
   console.log("========================================");
   console.log("🚀  Iniciando Pipeline de Compilação");
+  console.log(`📋  Templates: ${templates.map((t) => t.id).join(", ")}`);
   console.log("========================================");
 
   // 1. Gera HTML e Tailwind CSS
-  buildHtml();
+  buildHtml(onlyIds);
 
-  // 2. Gera PDF
-  await buildPdf();
+  // 2. Gera PDFs
+  await buildPdf(onlyIds);
 
-  // 3. Gera DOCX
-  await buildDocx();
+  // 3. Gera DOCXs
+  await buildDocx(onlyIds);
 
   console.log("========================================");
   console.log("✨  Compilação finalizada!");
-  console.log("📁  Ficheiros disponíveis em /dist e na raiz:");
-  console.log("    - dist/cv.html");
+  console.log("📁  Ficheiros disponíveis em dist/:");
   console.log("    - dist/output.css");
-  console.log("    - dist/cv.pdf");
-  console.log("    - dist/cv.docx");
+  for (const tpl of templates) {
+    console.log(`    - dist/${tpl.id}/${tpl.fileName}.{html,pdf,docx}`);
+  }
   console.log("========================================");
 }
 

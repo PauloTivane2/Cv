@@ -1,14 +1,9 @@
-refactor(arquitetura): modularizacao do projeto e pipeline multi-formato (HTML, PDF, DOCX)
+feat(templates): suite multi-template de candidatura, fonte Times New Roman 12pt e padrao de nomenclatura
 
-- Reorganizacao da estrutura do projeto sob a diretoria src/ para garantir escalabilidade e facil manutencao.
-- Centralizacao dos contratos de tipagem TypeScript em src/types/cv.ts.
-- Isolamento dos dados curriculares em src/data/paulo-tivane.pt.ts, desacoplando o conteudo das camadas de apresentacao.
-- Modularizacao dos componentes e seccoes visuais em src/templates/html/, mantendo paridade absoluta com as dimensoes A4 e estilos Tailwind originais.
-- Adocao global da tipografia Chivo tanto para titulos como para o corpo de texto.
-- Implementacao de hiperligacoes interativas no cabecalho (LinkedIn e Portfolio).
-- Aplicacao de alinhamento justificado na seccao de competencias comportamentais.
-- Criacao de gerador nativo Microsoft Word (.docx) estruturado em src/templates/docx/render.ts.
-- Implementacao de gerador automatizado de PDF em A4 com margens nulas e impressao de fundos ativa em src/scripts/build-pdf.ts.
-- Criacao de orquestrador central de compilacao em src/scripts/build.ts e atualizacao dos comandos no package.json.
-- Atualizacao das diretrizes de redacao e regras do projeto em doc/skill.md personalizadas para Paulo Tivane em Portugues Europeu.
-- Configuracao do .gitignore para isolar artefactos gerados na diretoria dist/.
+- Evolucao da arquitetura para suportar multiplos documentos de candidatura (CV, Carta de Apresentacao, Declaracao sob Compromisso de Honra e Requerimento) com saidas separadas em dist/<documento>/ nos formatos HTML, PDF e DOCX.
+- Criacao de perfil pessoal centralizado (src/data/profile.ts) e contratos de tipagem em src/types/ (person, carta, declaracao, requerimento, dossier, template).
+- Reorganizacao do template do CV em src/templates/cv/, criacao de utilitarios partilhados em src/templates/shared/ e registo central em src/templates/registry.ts.
+- Adicao da fonte local Times New Roman Regular (fonts/TimesNewRoman/TimesNewRoman-Regular.ttf) a 12pt com corpo justificado para Carta de Apresentacao, Declaracao sob Compromisso de Honra e Requerimento, removendo completamente o uso de Arial.
+- Implementacao do padrao deterministico de nomenclatura de entrada e saida em src/utils/naming.ts (ASCII puro, sem ambiguidade e sem numeracao nao solicitada).
+- Adicao do gerador de dossier de candidatura em src/scripts/build-dossier.ts (com pdf-lib) para combinar os PDFs gerados com anexos oficiais (BI e NUIT) em dist/dossier/.
+- Atualizacao do pipeline de compilacao (src/scripts/), scripts em package.json (build:all, build:cv, build:carta, build:declaracao, build:requerimento, build:dossier), README.md e doc/skill.md.
